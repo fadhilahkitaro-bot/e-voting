@@ -3,7 +3,6 @@ require_once "./config.php";
 require_once "./functions.php";
 if(!is_logged_in()) redirect("index.php");
 
-// cek apakah sudah memilih
 $stmt=$mysqli->prepare("SELECT * FROM votes WHERE user_id=?");
 $stmt->bind_param("i",$_SESSION['user_id']); $stmt->execute();
 $hasVoted=$stmt->get_result()->fetch_assoc();
